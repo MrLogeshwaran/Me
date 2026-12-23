@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>William Sham — Full Stack Web Developer</title>
+<meta name="description" content="Full-stack web developer in Krugersdorp, South Africa: 36 live sites, including Nissan South Africa, Angola and Uganda, Chery and the Goscor group.">
+<meta name="author" content="William Sham">
+<meta name="theme-color" content="#F5F3EE">
+<link rel="canonical" href="https://createdbywilliam.co.za/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://createdbywilliam.co.za/">
+<meta property="og:site_name" content="William Sham">
+<meta property="og:locale" content="en_ZA">
+<meta property="og:title" content="William Sham — Full Stack Web Developer">
+<meta property="og:description" content="Thirty-six live sites, a playground of live experiments and custom Call of Duty maps. WordPress, Laravel, Umbraco, Azure and a fair amount of Radiant.">
+<meta property="og:image" content="https://createdbywilliam.co.za/Images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="William Sham's portfolio: his name in big letters beside his ID badge, with his photo">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://createdbywilliam.co.za/#person",
+      "name": "William Sham",
+      "jobTitle": "Senior Web Developer",
+      "description": "Full-stack web developer: WordPress, Laravel, Umbraco, Azure, performance rescues, and 3D and game work.",
+      "url": "https://createdbywilliam.co.za/",
+      "image": "https://createdbywilliam.co.za/Images/Me/williampp.webp",
+      "email": "mailto:williamsham90@gmail.com",
+      "address": { "@type": "PostalAddress", "addressLocality": "Krugersdorp", "addressRegion": "Gauteng", "addressCountry": "ZA" },
+      "worksFor": { "@type": "Organization", "name": "LKDA — Strategic Creative Advertising", "url": "https://www.lkda.co.za/" },
+      "knowsLanguage": ["en", "af"],
+      "knowsAbout": ["Web development", "WordPress", "Laravel", "PHP", "Umbraco", "JavaScript", "React", "C#", "ASP.NET", "Microsoft Azure", "SEO", "Web performance", "Blender", "Game modding"],
+      "sameAs": ["https://github.com/WilliamSham90", "https://www.linkedin.com/in/william-sham-0a1a12211/", "https://codepen.io/WilliamSham90"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://createdbywilliam.co.za/#website",
+      "url": "https://createdbywilliam.co.za/",
+      "name": "William Sham — Full Stack Web Developer",
+      "inLanguage": "en",
+      "author": { "@id": "https://createdbywilliam.co.za/#person" }
+    }
+  ]
+}
+</script>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Ccircle%20cx='16'%20cy='16'%20r='11'%20fill='%23E0206A'/%3E%3C/svg%3E">
+
+<link rel="preload" href="Fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Fonts/bricolage-loader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function(){
+    var d = document.documentElement, r = location.hash.slice(1).split(/[?&\/]/)[0].toLowerCase();
+    d.classList.add("booting");
+    var away = ["about", "projects", "play", "contact"].indexOf(r) > -1;
+    if (away) d.classList.add("boot-away");
+    if (!away || r === "about"){
+      var l = document.createElement("link");
+      l.rel = "preload"; l.as = "image"; l.href = "Images/Me/williampp.webp"; l.fetchPriority = "high";
+      document.head.appendChild(l);
+    }
+  })();
+  function pickWipe(){
+    var d = document.documentElement, last = d.dataset.wipe;
+    if (last === undefined) try { last = sessionStorage.getItem("ws-wipe"); } catch (e) {}
+    var n = last == null || isNaN(last) ? Math.floor(Math.random() * 5)
+      : (+last + 1 + Math.floor(Math.random() * 4)) % 5;
+    d.dataset.wipe = n;
+    try { sessionStorage.setItem("ws-wipe", n); } catch (e) {}
+  }
+  pickWipe();
+</script>
+<link rel="stylesheet" href="/index.css?v=2026-11-05.3">
+</head>
+<body>
+
+<a class="skip" href="#main" id="skip" data-i18n="skip">Skip to content</a>
+
+<div id="loader" aria-hidden="true">
+  <div class="loader-ring">
+    <span style="--i:0">N</span><span style="--i:1">O</span><span style="--i:2">W</span><span style="--i:4">L</span><span style="--i:5">O</span><span style="--i:6">A</span><span style="--i:7">D</span><span style="--i:8">I</span><span style="--i:9">N</span><span style="--i:10">G</span><span style="--i:11">.</span><span style="--i:12">.</span><span style="--i:13">.</span><span style="--i:14">✦</span>
+  </div>
+</div>
+
+<div id="wipe" aria-hidden="true"><i></i><i></i></div>
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="shell topbar-in">
+    <button class="brand" id="brand" type="button">
+      <span class="brand-icon" aria-hidden="true">
+        <i class="brand-dot morph on"></i>
+        <img src="Images/Navimages/exclamation.webp" alt="" width="34" height="34" fetchpriority="low">
+        <img src="Images/Navimages/pow.webp" alt="" width="34" height="34" fetchpriority="low">
+        <img src="Images/Navimages/smash.webp" alt="" width="34" height="34" fetchpriority="low">
+        <img src="Images/Navimages/super.webp" alt="" width="34" height="34" fetchpriority="low">
+        <img src="Images/Navimages/yeah.webp" alt="" width="34" height="34" fetchpriority="low">
+        <img src="bug.svg" alt="" width="34" height="34" fetchpriority="low">
+      </span>
+      <span class="brand-text"><span class="hl hl-name">WILLIAM&nbsp;SHAM,</span> <span class="brand-is">IS <span class="brand-mask"><span id="brand-word">A Programmer</span></span></span></span>
+    </button>
+    <span class="spidey-bubble" id="spidey-bubble" role="status"></span>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="hl" href="#portfolio" data-route="portfolio" data-i18n="nav.portfolio">Portfolio</a>
+      <a class="hl" href="#about"     data-route="about"     data-i18n="nav.about">About</a>
+      <a class="hl" href="#projects"  data-route="projects"  data-i18n="nav.projects">Projects</a>
+      <a class="hl" href="#play"      data-route="play"      data-i18n="nav.play">Playground</a>
+      <a class="hl" href="#contact"   data-route="contact"   data-i18n="nav.contact">Contact</a>
+    </nav>
+    <button class="ghost burger" id="burger" type="button" aria-label="Open menu" data-i18n-label="menu.open" aria-expanded="false" aria-controls="drawer">☰</button>
+  </div>
+</header>
+
+<div id="scrim"></div>
+<aside id="drawer" aria-label="Menu" data-i18n-label="drawer.title" inert>
+  <div class="drawer-top">
+    <span class="label" data-i18n="drawer.title">Menu</span>
+    <button class="ghost" id="close-drawer" type="button" aria-label="Close menu" data-i18n-label="menu.close">✕</button>
+  </div>
+  <a href="#portfolio" data-route="portfolio"><i aria-hidden="true">01</i><span class="hl" data-i18n="nav.portfolio">Portfolio</span></a>
+  <a href="#about"     data-route="about"><i aria-hidden="true">02</i><span class="hl" data-i18n="nav.about">About</span></a>
+  <a href="#projects"  data-route="projects"><i aria-hidden="true">03</i><span class="hl" data-i18n="nav.projects">Projects</span></a>
+  <a href="#play"      data-route="play"><i aria-hidden="true">04</i><span class="hl" data-i18n="nav.play">Playground</span></a>
+  <a href="#contact"   data-route="contact"><i aria-hidden="true">05</i><span class="hl" data-i18n="nav.contact">Contact</span></a>
+  <div class="drawer-foot">
+    <a href="mailto:williamsham90@gmail.com">williamsham90@gmail.com</a>
+    <a href="https://github.com/WilliamSham90" target="_blank" rel="noopener">github.com/WilliamSham90</a>
+    <a href="https://codepen.io/WilliamSham90" target="_blank" rel="noopener">codepen.io/WilliamSham90</a>
+  </div>
+</aside>
+
+<main id="main" tabindex="-1">
+
+  <section class="page" id="page-portfolio">
+
+    <section class="ly" id="ly-hero" aria-labelledby="ly-name">
+      <svg class="ly-floor" id="ly-floor" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path id="ly-floor-path" d="M-2 44Q300 30 600 44T1202 44V102H-2Z"/></svg>
+      <div class="ly-field" id="ly-field" aria-hidden="true"></div>
+
+      <div class="shell ly-copy" id="ly-copy">
+        <h1 class="ly-name" id="ly-name"><span class="sr-only">William Sham</span><span class="nm" aria-hidden="true"><span class="nm-w"><span style="--i:0">W</span><span style="--i:1">i</span><span style="--i:2">l</span><span style="--i:3">l</span><span style="--i:4">i</span><span style="--i:5">a</span><span style="--i:6">m</span></span> <span class="nm-w"><span style="--i:8">S</span><span style="--i:9">h</span><span style="--i:10">a</span><span style="--i:11">m</span><i class="ly-stop" id="ly-stop"></i></span></span></h1>
+        <p class="hero-sub" id="ly-sub" data-i18n="hero.sub">Full-stack developer. I make the internet look good.</p>
+        <p class="hero-sub hero-punch" id="ly-punch" data-i18n="hero.sub2">You're welcome.</p>
+        <div class="ly-cta">
+          <a class="btn btn-accent" href="#projects" data-i18n="cta.work">Hall Of Fame</a>
+          <a class="btn btn-line" href="#contact" data-i18n="cta.touch" data-contact-title="You clicked. Now find out.">Click &amp; Find Out</a>
+        </div>
+        <div class="socials">
+          <a class="soc" href="https://github.com/WilliamSham90" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="soc" href="https://www.linkedin.com/in/william-sham-0a1a12211/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="soc" href="https://codepen.io/WilliamSham90" target="_blank" rel="noopener">CodePen ↗</a>
+          <a class="soc" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3234555216" target="_blank" rel="noopener">Steam ↗</a>
+        </div>
+        <p class="ly-hint"><i class="morph" aria-hidden="true"></i><span class="ly-hint-text" id="ly-hint">Click my badge to see the back.</span><span class="ly-bops" id="ly-bops-wrap" hidden><b id="ly-bops">0</b> <span id="ly-bops-word">bops</span></span></p>
+      </div>
+
+      <div class="ly-rig">
+        <svg class="ly-strap" aria-hidden="true" focusable="false">
+          <path id="ly-path" class="ly-band"/>
+          <text class="ly-print" dominant-baseline="central"><textPath href="#ly-path" id="ly-tp"></textPath></text>
+          <text class="ly-print" id="ly-measure" visibility="hidden"></text>
+        </svg>
+        <div class="ly-badge" id="ly-badge">
+          <div class="ly-flip">
+            <div class="ly-face ly-front">
+              <div class="ly-head"><span class="ly-slot" aria-hidden="true"></span><span class="ly-pass" data-i18n="badge.pass">All access</span></div>
+              <img class="ly-photo" src="Images/Me/williampp.webp" alt="William Sham" width="800" height="800" fetchpriority="high" draggable="false">
+              <p class="ly-who" aria-hidden="true">William Sham</p>
+              <p class="ly-role" data-i18n="hero.tag">Senior Web Developer</p>
+              <div class="ly-foot">
+                <span class="status"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.status">A follower of JESUS</span></span>
+                <svg class="ly-bars" viewBox="0 0 74 24" aria-hidden="true"><path fill="currentColor" d="M0 0h3v24H0zM5 0h1v24H5zM8 0h2v24H8zM12 0h4v24h-4zM18 0h1v24h-1zM21 0h3v24h-3zM26 0h1v24h-1zM29 0h2v24h-2zM33 0h4v24h-4zM39 0h1v24h-1zM42 0h2v24h-2zM46 0h3v24h-3zM51 0h1v24h-1zM54 0h4v24h-4zM60 0h1v24h-1zM63 0h2v24h-2zM67 0h3v24h-3zM72 0h2v24h-2z"/></svg>
+              </div>
+            </div>
+            <div class="ly-face ly-back">
+              <div class="ly-head"><span class="ly-slot" aria-hidden="true"></span><span class="ly-pass" data-i18n="badge.back">#1 Spider-Man fan</span></div>
+              <ul class="ly-stats">
+                <li><b>4</b><span data-i18n="stat.years">Years shipping for the web</span></li>
+                <li><b>50+</b><span data-i18n="stat.projects">Projects completed</span></li>
+                <li><b>36</b><span data-i18n="stat.live">Live sites in this portfolio</span></li>
+                <li><b>30+</b><span data-i18n="stat.tech">Technologies in rotation</span></li>
+              </ul>
+              <img class="ly-spider" src="Images/Spiderman/spider-logo.webp" alt="" width="398" height="540" loading="lazy" decoding="async" fetchpriority="low" draggable="false">
+              <p class="ly-note" data-i18n="badge.note">WS-0036 · valid anywhere with Wi-Fi</p>
+            </div>
+          </div>
+          <button class="ghost ly-turn" id="ly-turn" type="button" aria-pressed="false" data-i18n="badge.flip">Flip ↻</button>
+        </div>
+      </div>
+      <p class="sr-only" id="ly-stack-sr"></p>
+    </section>
+
+    <section class="showcase" aria-roledescription="carousel" aria-labelledby="sc-home-title">
+      <div class="shell sc-head">
+        <span class="label"><b>[01]</b> <span data-i18n="home.workEyebrow">Selected work</span></span>
+        <h2 class="sr-only" id="sc-home-title" data-i18n="home.workTitle">Work that went live</h2>
+        <a class="arrow-link" href="#projects"><span data-i18n="cta.allProjects">All 36 projects</span><span>→</span></a>
+      </div>
+      <div class="sc" data-showcase></div>
+      <div class="aw">
+        <button class="aw-btn" type="button" aria-expanded="false" aria-controls="aw-panel">
+          <span class="sr-only aw-lbl">Show the GSAP Showcase award</span>
+          <svg class="aw-rim" viewBox="0 0 140 140" aria-hidden="true">
+            <path id="aw-rim-path" d="M13,70 A57,57 0 1,1 127,70 A57,57 0 1,1 13,70" fill="none"/>
+            <text><textPath class="aw-rim-text" href="#aw-rim-path" textLength="358" lengthAdjust="spacing">GSAP Showcase ✦ Winner ✦ GSAP Showcase ✦ Winner ✦ </textPath></text>
+          </svg>
+          <svg class="aw-ico aw-ico--award" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5.5a2.5 2.5 0 0 0 2.6 4M16 6h2.5a2.5 2.5 0 0 1-2.6 4M12 13v4M8.5 20h7M9.5 17h5v3h-5z"/>
+          </svg>
+          <svg class="aw-ico aw-ico--close" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+        <div class="aw-fx" aria-hidden="true"></div>
+        <div class="aw-panel" id="aw-panel" role="region" aria-label="GSAP Showcase award" inert>
+          <div class="aw-trail" aria-hidden="true"></div>
+          <div class="aw-in">
+            <p class="aw-kick"><i class="morph" aria-hidden="true"></i>GSAP Showcase · 2026</p>
+            <h3 class="aw-title"><span class="aw-t hop">GSAP Showcase</span><br><em class="aw-t hop">Winner.</em></h3>
+            <a class="aw-cta" href="https://gsap.com/showcase/" target="_blank" rel="noopener">See it on the GSAP showcase <span class="aw-arrow" aria-hidden="true"><span>↗</span></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="process" aria-labelledby="process-title">
+      <div class="pr-stage">
+        <div class="pr-intro">
+          <div class="shell pr-intro-in">
+            <h2 class="pr-heading" id="process-title" data-i18n="home.processEyebrow" data-letters>How I work</h2>
+            <p class="statement pr-statement" data-i18n="home.statement">Site falls apart on mobile? Loads slower than a Monday? Built by a guy who’s since moved to Australia and isn’t answering emails? Been there, fixed that. I’ll pull your site’s code apart and put it back together as a proper work of art. Fair warning: it’ll never be the same again.</p>
+            <p class="pr-kicker stamp is-idle" data-i18n="home.processTitle" data-letters>Boring process. Great website.</p>
+          </div>
+        </div>
+        <div class="pr-steps" id="pr-steps" role="region" aria-roledescription="carousel" aria-label="How I work, step by step" data-i18n-label="pr.carousel">
+        <article class="pr-step" style="--accent: var(--pink)" aria-roledescription="slide" aria-label="1 of 3" data-i18n-label="pr.s1">
+          <picture>
+            <source media="(max-width: 760px)" srcset="Images/Process/scope-m.webp">
+            <img class="pr-bg" src="Images/Process/scope.webp" srcset="Images/Process/scope-960.webp 960w, Images/Process/scope.webp 1920w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" alt="" loading="lazy" decoding="async">
+          </picture>
+          <span class="pr-num" aria-hidden="true">01</span>
+          <div class="shell pr-copy">
+            <span class="pr-n"><i class="morph" aria-hidden="true"></i><span data-i18n="step.1n">01 / SCOPE</span></span>
+            <h3 class="pr-title" data-i18n="step.1t" data-letters>Questions first. Code later.</h3>
+            <p data-i18n="step.1p">I ask all the annoying questions up front, so you don’t get 47 emails from me later. Then you get a sketch and a plain-English plan to sign off before I write a single line of code. (Building the same thing twice is not my love language.)</p>
+          </div>
+        </article>
+        <article class="pr-step" style="--accent: var(--mint)" aria-roledescription="slide" aria-label="2 of 3" data-i18n-label="pr.s2">
+          <picture>
+            <source media="(max-width: 760px)" srcset="Images/Process/build-m.webp">
+            <img class="pr-bg" src="Images/Process/build.webp" srcset="Images/Process/build-960.webp 960w, Images/Process/build.webp 1920w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" alt="" loading="lazy" decoding="async">
+          </picture>
+          <span class="pr-num" aria-hidden="true">02</span>
+          <div class="shell pr-copy">
+            <span class="pr-n"><i class="morph" aria-hidden="true"></i><span data-i18n="step.2n">02 / BUILD</span></span>
+            <h3 class="pr-title" data-i18n="step.2t" data-letters>Bite-sized, not big-bang</h3>
+            <p data-i18n="step.2p">First up is usually the login page. Three business days, give or take a “quick fix” that eats a weekend. After that, you’ll get an update every two weeks or so. You can’t rush art, but you can keep people in the loop. Unlike the guy who vanished for three months and came back with a hero section.</p>
+          </div>
+        </article>
+        <article class="pr-step" style="--accent: var(--blue)" aria-roledescription="slide" aria-label="3 of 3" data-i18n-label="pr.s3">
+          <picture>
+            <source media="(max-width: 760px)" srcset="Images/Process/handover-m.webp">
+            <img class="pr-bg" src="Images/Process/handover.webp" srcset="Images/Process/handover-960.webp 960w, Images/Process/handover.webp 1920w" sizes="(max-aspect-ratio: 3/2) 150vh, 100vw" alt="" loading="lazy" decoding="async">
+          </picture>
+          <span class="pr-num" aria-hidden="true">03</span>
+          <div class="shell pr-copy">
+            <span class="pr-n"><i class="morph" aria-hidden="true"></i><span data-i18n="step.3n">03 / HAND OVER</span></span>
+            <h3 class="pr-title" data-i18n="step.3t" data-letters>No hostage situations</h3>
+            <p data-i18n="step.3p">You get the keys, the docs and a proper walkthrough (if I’m feeling generous). Any bugs still hiding behind the server rack get evicted, and then it’s the real deal: going live. No pressure. Okay, a little pressure.</p>
+          </div>
+        </article>
+        </div>
+        <div class="shell pr-nav">
+          <span class="sc-count" id="pr-count" aria-hidden="true">01 / 03</span>
+          <button class="sc-btn" type="button" data-step="-1" aria-label="Previous step" data-i18n-label="pr.prev" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button class="sc-btn sc-btn--next" type="button" data-step="1" aria-label="Next step" data-i18n-label="pr.next" aria-disabled="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="sr-only" id="pr-live" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <div class="pr-bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+      </div>
+    </section>
+
+    <section class="os-sec" aria-labelledby="live-title">
+      <div class="shell">
+        <div class="sec-head">
+          <div>
+            <span class="label"><b>[03]</b> <span data-i18n="live.eyebrow">Live preview</span></span>
+            <h2 id="live-title"><span class="os-name stamp" data-letters data-i18n="live.name">Williams OS</span><span data-split data-i18n="live.titleRest">, running right here</span></h2>
+          </div>
+          <a class="arrow-link" data-anim="up" href="https://os.createdbywilliam.co.za/" target="_blank" rel="noopener"><span data-i18n="live.open">Open full size</span><span class="sr-only" data-i18n="newtab">(opens in a new tab)</span><span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="embed-intro">
+          <p class="prose" data-anim="up" data-i18n="live.copy">Yes, it’s real. Click around, open some apps and try not to break anything. (Kidding. It’s built to be broken.) It fits whatever screen you throw at it, phone included.</p>
+          <div class="embed-meta" data-anim="up">
+            <span data-i18n="live.p1">Loads automatically as you scroll to it</span>
+            <span data-i18n="live.p2">Sandboxed</span>
+            <span data-i18n="live.p3">Responsive, not scaled</span>
+          </div>
+        </div>
+      </div>
+      <div class="os-wide">
+        <div class="tour" id="tour">
+          <ul class="notes">
+            <li class="note n-icons" data-to="icons"><b class="hl" data-i18n="live.icons">Click any icon</b> <span data-i18n="live.iconsRest">to open it</span></li>
+            <li class="note n-apps" data-to="apps"><b class="hl" data-i18n="live.apps">Paint, Calculator, Music:</b> <span data-i18n="live.appsRest">try them</span></li>
+            <li class="note n-menu" data-to="menu"><b class="hl" data-i18n="live.menu">Right-click</b> <span data-i18n="live.menuRest">the desktop: new folders, settings, or a clean slate</span></li>
+            <li class="note n-clock" data-to="clock"><b class="hl" data-i18n="live.clock">That clock</b> <span data-i18n="live.clockRest">is your real time</span></li>
+          </ul>
+          <div class="embed" data-anim="up">
+            <div class="embed-bar">
+              <span class="embed-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="embed-url">os.createdbywilliam.co.za</span>
+              <a class="embed-open" href="https://os.createdbywilliam.co.za/" target="_blank" rel="noopener"><span data-i18n="live.open">Open full size</span> ↗<span class="sr-only" data-i18n="newtab">(opens in a new tab)</span></a>
+            </div>
+            <div class="embed-stage">
+              <div class="embed-loader" aria-hidden="true">
+                <div class="loader-ring">
+                  <span style="--i:0">N</span><span style="--i:1">O</span><span style="--i:2">W</span><span style="--i:4">L</span><span style="--i:5">O</span><span style="--i:6">A</span><span style="--i:7">D</span><span style="--i:8">I</span><span style="--i:9">N</span><span style="--i:10">G</span><span style="--i:11">.</span><span style="--i:12">.</span><span style="--i:13">.</span><span style="--i:14">✦</span>
+                </div>
+              </div>
+              <button class="embed-hint" type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v18l5-5 3.5 7 3-1.4-3.4-6.9H20z"/></svg><span data-i18n="live.hint">It's live · click, drag &amp; explore</span></span></button>
+              <iframe data-src="https://os.createdbywilliam.co.za/" title="Williams OS (live preview)" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+          <svg class="arrows" aria-hidden="true" focusable="false"></svg>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell block">
+      <div class="band" style="--accent: var(--pink)">
+        <div class="band-fx" aria-hidden="true"></div>
+        <div>
+          <h2 data-split data-i18n="band.homeTitle">Well done, you made it to the bottom.</h2>
+          <p data-i18n="band.homeText">To say thank you, how about I take you out for a coffee? Just click the black button (definitely not my contact us page or anything).</p>
+        </div>
+        <a class="btn" href="#contact" data-i18n="cta.startChat" data-contact-title="Right, about that coffee…">GIVE ME THAT COFFEE →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-about" hidden>
+    <div class="shell block a5">
+      <section aria-labelledby="about-title">
+        <div class="a5-top">
+          <div class="a5-side">
+            <div class="a5-deck v0" id="deck">
+              <figure class="a5-sleeve">
+                <img id="a5-cover" src="Images/Me/williampp.webp" alt="William Sham" width="800" height="800" decoding="async">
+                <span class="a5-sticker" aria-hidden="true">WS</span>
+                <figcaption id="a5-cap" data-i18n="about.snap1">Hi, that's me, all dressed up</figcaption>
+              </figure>
+              <div class="a5-disc" id="disc" aria-hidden="true">
+                <div class="a5-spin"><div class="a5-label"><img id="a5-label" src="Images/Me/williampp.webp" alt="" width="800" height="800" decoding="async"></div></div>
+                <i class="a5-sheen"></i><i class="a5-hole"></i>
+              </div>
+              <div class="a5-arm" aria-hidden="true">
+                <svg viewBox="0 0 100 220"><circle cx="74" cy="26" r="18" fill="#D9D6DE"/><circle cx="74" cy="26" r="7" fill="#8E8A99"/><path d="M74 26 L70 150 L46 196" fill="none" stroke="#8E8A99" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="30" y="186" width="28" height="16" rx="4" transform="rotate(-30 44 194)" fill="#13111A"/></svg>
+              </div>
+            </div>
+            <div class="a5-controls">
+              <button class="ghost" id="a5-play" type="button"><span aria-hidden="true">▶&#xFE0E;</span> Play</button>
+              <button class="ghost" id="shuffle" type="button"><span aria-hidden="true">↻</span> <span data-i18n="about.skip1">Too cool? Skip ahead</span></button>
+            </div>
+          </div>
+          <div class="a5-head">
+            <span class="label"><b>[01]</b> <span data-i18n="about.eyebrow">About</span></span>
+            <h1 class="a5-title" id="about-title"><span class="sr-only" data-i18n="about.title">Build Eat Pray Sleep Repeat</span>
+              <span class="a5-track v0 is-on" aria-hidden="true"><b>A1</b><span class="a5-w">Build</span><span class="a5-eq"><i></i><i></i><i></i></span></span>
+              <span class="a5-track v1" aria-hidden="true"><b>A2</b><span class="a5-w">Eat</span><span class="a5-eq"><i></i><i></i><i></i></span></span>
+              <span class="a5-track v2" aria-hidden="true"><b>A3</b><span class="a5-w">Pray</span><span class="a5-eq"><i></i><i></i><i></i></span></span>
+              <span class="a5-track v3" aria-hidden="true"><b>B1</b><span class="a5-w">Sleep</span><span class="a5-eq"><i></i><i></i><i></i></span></span>
+              <span class="a5-track v4" aria-hidden="true"><b>B2</b><span class="a5-w">Repeat</span><span class="a5-eq"><i></i><i></i><i></i></span></span>
+            </h1>
+          </div>
+        </div>
+        <div class="a5-more">
+          <div class="a5-words">
+            <p class="lead" data-split><span data-i18n="about.p1a">I'm William, a</span> <span class="a5-role" data-i18n="about.role">full-stack developer</span> <span data-i18n="about.p1b">from Krugersdorp. I build websites that load fast, read well and are easy to look after.</span></p>
+            <p class="prose" data-anim="up"><span data-i18n="about.p2">Every project I take on is an opportunity to grow, learn, and refine my skills as a developer.</span> <span class="stamp is-idle" data-letters data-i18n="about.glory">I give all the glory to God.</span></p>
+          </div>
+          <pre class="codeblock" data-anim="up"><span class="k">const</span> <span class="p">william</span> = {
+  <span class="p">home</span>:     <span class="s">'Krugersdorp, Gauteng'</span>,
+  <span class="p">dayJob</span>:   <span class="s" data-i18n="about.cJob">'Senior Web Developer'</span>,
+  <span class="p">speaks</span>:   [<span class="s" data-i18n="about.cEn">'English'</span>, <span class="s">'Afrikaans'</span>],
+  <span class="p">passions</span>: [
+    <span class="s" data-i18n="about.cP1">'websites'</span>, <span class="s" data-i18n="about.cP2">'digital art'</span>,
+    <span class="s" data-i18n="about.cP3">'3D models'</span>, <span class="s" data-i18n="about.cP4">'game design'</span>
+  ]
+};</pre>
+        </div>
+      </section>
+    </div>
+
+    <div class="tinted" id="skills-tinted">
+      <div id="skills-fx" aria-hidden="true"></div>
+      <div class="shell">
+        <section class="sec">
+          <div class="sec-head">
+            <div>
+              <span class="label"><b>[02]</b> <span data-i18n="skills.eyebrow">Skills</span></span>
+              <h2 data-split data-i18n="skills.title">What I reach for</h2>
+            </div>
+          </div>
+          <div class="sk" id="skills"></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="block coaster" id="coaster" aria-labelledby="exp-title">
+      <div class="shell">
+        <div class="sec-head">
+          <div>
+            <span class="label"><b>[03]</b> <span data-i18n="exp.eyebrow">Experience</span></span>
+            <h2 id="exp-title" data-split data-i18n="exp.title">William’s tour so far</h2>
+          </div>
+          <a class="arrow-link" href="#contact" data-contact-title="So, you want the full story?"><span data-i18n="cta.cv">Ask for my CV</span><span>→</span></a>
+        </div>
+      </div>
+      <div class="coaster-stage">
+        <div class="coaster-clip">
+          <div class="coaster-world" id="cz-world" aria-hidden="true"></div>
+          <div class="cz-boards" id="cz-boards"></div>
+          <div class="cz-fx cz-fx--click" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tinted-2">
+      <div class="shell">
+        <section class="sec">
+          <div class="sec-head">
+            <div>
+              <span class="label"><b>[04]</b> <span data-i18n="after.eyebrow">After hours</span></span>
+              <h2 data-split data-i18n="after.title">What I make for fun</h2>
+            </div>
+          </div>
+          <div class="gallery" id="after"></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="shell block">
+      <div class="band" style="--accent: var(--blue)">
+        <div class="band-fx" aria-hidden="true"></div>
+        <div>
+          <h2 data-split data-i18n="band.aboutTitle">Curious about the code?</h2>
+          <p data-i18n="band.aboutText">Ask me about it... No really just do it. I promise I won't bite ;)</p>
+        </div>
+        <a class="btn" href="#contact" data-i18n="cta.ask" data-contact-title="Go on then, ask away">Fine, I'll ask you about it →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-projects" hidden>
+    <h1 class="sr-only">Projects</h1>
+    <section class="showcase" aria-roledescription="carousel" aria-labelledby="sc-proj-title">
+      <div class="shell sc-head">
+        <span class="label"><b>[01]</b> <span data-i18n="proj.eyebrow">Projects · 2021—2026</span></span>
+        <h2 class="sr-only" id="sc-proj-title" data-i18n="proj.title">Thirty-six sites, live right now</h2>
+      </div>
+      <div class="sc" data-showcase></div>
+    </section>
+
+    <div class="tinted">
+      <div class="shell">
+        <section class="sec">
+          <div class="subhead">
+            <h3 data-i18n="proj.all">Everything else</h3>
+            <span class="label" id="proj-count"></span>
+          </div>
+          <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+          <div class="cards" id="all-cards"></div>
+          <p id="no-results" class="prose" hidden style="padding-top:22px" data-i18n="proj.none">Nothing in that category — try another filter.</p>
+        </section>
+      </div>
+    </div>
+
+    <div class="shell block">
+      <div class="band" style="--accent: var(--mint)">
+        <div class="band-fx" aria-hidden="true"></div>
+        <div>
+          <h2 data-split data-i18n="band.projTitle">Don't Miss Out</h2>
+          <p data-i18n="band.projText">Warning: Not clicking this button may result in severe FOMO.</p>
+        </div>
+        <a class="btn" href="#contact" data-i18n="cta.hire" data-contact-title="Welcome to the in-crowd">Include Me →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-play" hidden>
+    <section class="f-hero" aria-labelledby="play-title">
+      <canvas class="f-field" aria-hidden="true"></canvas>
+      <div class="shell f-hero-in">
+        <span class="label"><b>[01]</b> <span data-i18n="play.eyebrow">Playground</span></span>
+        <h1 class="f-title hop" id="play-title" data-letters data-stamp data-i18n="play.title">Things I built after hours</h1>
+        <p class="prose" data-split data-delay=".8" data-i18n="play.intro">Experiments, widgets and games, all self-contained and running on their own pages.</p>
+      </div>
+    </section>
+
+    <section class="c-pl" aria-labelledby="pl-title">
+      <h2 class="sr-only" id="pl-title" data-i18n="pl.title">Pick one and play</h2>
+      <div class="c-desk">
+        <div class="c-win" id="pl-win">
+          <div class="c-tbar">
+            <span class="c-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="c-wtitle"><span class="c-ico" aria-hidden="true" data-now="glyph"></span><b data-now="title"></b></span>
+            <a class="arrow-link" data-now-href href="https://os.createdbywilliam.co.za/" target="_blank" rel="noopener"><span data-i18n="live.open">Open full size</span><span class="sr-only" data-i18n="newtab">(opens in a new tab)</span><span aria-hidden="true">↗</span></a>
+            <button class="c-fold" id="pl-fold" type="button" aria-expanded="true" aria-controls="pl-side" aria-label="Hide the list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="c-body">
+            <div class="c-side" id="pl-side">
+              <button class="c-more" type="button" data-dir="-1" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <button class="c-more" type="button" data-dir="1" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+              <div class="c-tabs" id="pl-tabs" role="tablist" aria-orientation="vertical" aria-label="Things to play with" data-i18n-label="pl.tabs"></div>
+              <p class="c-desc" data-now="desc"></p>
+            </div>
+            <div class="c-main" id="pl-panel" role="tabpanel">
+              <div class="c-stage embed-stage" id="pl-stage">
+                <div class="ld" aria-hidden="true">
+                  <div class="ld-wipe"><i></i><i></i></div>
+                  <div class="embed-loader">
+                    <div class="loader-ring">
+                      <span style="--i:0">N</span><span style="--i:1">O</span><span style="--i:2">W</span><span style="--i:4">L</span><span style="--i:5">O</span><span style="--i:6">A</span><span style="--i:7">D</span><span style="--i:8">I</span><span style="--i:9">N</span><span style="--i:10">G</span><span style="--i:11">.</span><span style="--i:12">.</span><span style="--i:13">.</span><span style="--i:14">✦</span>
+                    </div>
+                  </div>
+                </div>
+                <button class="embed-hint" type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v18l5-5 3.5 7 3-1.4-3.4-6.9H20z"/></svg><span data-i18n="live.hint">It's live · click, drag &amp; explore</span></span></button>
+                <p class="sr-only" role="status" id="pl-status"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell block">
+      <div class="band" style="--accent: var(--yellow)">
+        <div class="band-fx" aria-hidden="true"></div>
+        <div>
+          <h2 data-split data-i18n="band.playTitle">Don't press the button</h2>
+          <p data-i18n="band.playText">No, really, don't press the button in black. It might take you someplace nice, like my contact page. Ooh, so scary.</p>
+        </div>
+        <a class="btn" href="#contact" data-i18n="cta.idea" data-contact-title="You pressed it, didn’t you?">The Button →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-contact" hidden>
+    <div id="contact-fx" aria-hidden="true"></div>
+    <div class="c3">
+      <div class="shell c3-head">
+        <div class="c3-peel" aria-hidden="true">
+          <i class="c3-s" style="--l: 71.5%; --t: 18.9%; --s: 92px; --r: -8deg; --ml: 27.2%; --mt: -17px; --fd: 6.2s; --fdl: -1.1s; --c: var(--pink); --sh: var(--circle)"></i>
+          <i class="c3-s" style="--l: 84.5%; --t: 20.5%; --s: 70px; --r: 3deg; --ml: 18.1%; --mt: 18px; --fd: 5.4s; --fdl: -3.6s; --c: var(--blue); --sh: var(--square)"></i>
+          <i class="c3-s" style="--l: 65.8%; --t: 63.6%; --s: 78px; --r: 4deg; --ml: 2.8%; --mt: -3px; --fd: 7.1s; --fdl: -.4s; --c: var(--yellow); --sh: var(--triangle)"></i>
+          <i class="c3-s" style="--l: 88.9%; --t: 66.3%; --s: 84px; --r: 16deg; --ml: 40.6%; --mt: 21px; --fd: 6.6s; --fdl: -5.2s; --c: var(--mint); --sh: var(--hexagon)"></i>
+          <i class="c3-s" style="--l: 55.9%; --t: 79.5%; --s: 56px; --r: 6deg; --ml: 56.4%; --mt: -23px; --fd: 5.8s; --fdl: -2.3s; --c: var(--pink); --sh: var(--diamond)"></i>
+          <i class="c3-s" style="--l: 60.9%; --t: 30.3%; --s: 62px; --r: -10deg; --ml: 68.6%; --mt: 30px; --fd: 7.4s; --fdl: -4.4s; --c: var(--blue); --sh: var(--pentagon)"></i>
+          <i class="c3-s" style="--l: 79.5%; --t: 57.2%; --s: 58px; --r: 8deg; --ml: 80.6%; --mt: -11px; --fd: 6s; --fdl: -2.9s; --c: var(--yellow); --sh: var(--star)"></i>
+        </div>
+        <span class="label"><b>[01]</b> <span data-i18n="contact.eyebrow">Contact</span></span>
+        <h1 class="c3-title stamp is-idle" data-letters data-stamp data-i18n="contact.title">Let’s see if we’re a match</h1>
+        <span class="status"><span class="dot" aria-hidden="true"></span><span data-i18n="contact.status">Open to freelance work</span></span>
+      </div>
+
+      <div class="shell c3-grid">
+        <div class="c3-card" id="form-card">
+          <form id="contact-form" action="contact.php" method="POST" novalidate>
+            <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="trap" aria-hidden="true" style="position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden"><label for="c-website">Leave this empty</label><input type="text" id="c-website" name="website" tabindex="-1" autocomplete="off"></div>
+            <div class="two">
+              <div class="field">
+                <label for="c-name" data-i18n="form.name">Your name</label>
+                <input type="text" id="c-name" name="name" autocomplete="name" placeholder="William Sham" required maxlength="100" aria-describedby="e-name">
+                <span class="err" id="e-name"></span>
+              </div>
+              <div class="field">
+                <label for="c-email" data-i18n="form.email">Email</label>
+                <input type="email" id="c-email" name="email" autocomplete="email" inputmode="email" placeholder="you@definitelyreal.com" data-i18n-ph="form.phEmail" required maxlength="254" aria-describedby="e-email">
+                <span class="err" id="e-email"></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="c-subject"><span data-i18n="form.subject">Subject</span> <span class="opt">(<span data-i18n="form.optional">optional</span>)</span></label>
+              <input type="text" id="c-subject" name="subject" placeholder="I have an idea (it’s a good one)" data-i18n-ph="form.phSubject" maxlength="150">
+            </div>
+            <div class="field">
+              <label for="c-msg" data-i18n="form.msg">What are you trying to build?</label>
+              <textarea id="c-msg" name="message" placeholder="A sentence or ten. Deadlines, budget, existing code, or just any excuse to chat. I’ll take it." data-i18n-ph="form.phMsg" required minlength="12" maxlength="5000" aria-describedby="e-msg"></textarea>
+              <span class="err" id="e-msg"></span>
+            </div>
+            <div class="form-foot">
+              <button class="btn btn-accent" type="submit" data-i18n="form.send">Send message →</button>
+              <p class="form-note" data-i18n="form.note">I usually reply within one working day.</p>
+              <p class="form-status" id="form-status" role="status"></p>
+            </div>
+          </form>
+        </div>
+
+        <div class="c3-side">
+          <h2 class="label" data-i18n="contact.direct">Direct lines</h2>
+          <dl class="lines">
+            <div class="line wide k-pink"><dt data-i18n="contact.email">Email</dt><dd class="c3-mail"><a id="c3-mail" href="mailto:williamsham90@gmail.com">williamsham90@gmail.com</a><button class="ghost" id="c3-copy" type="button" data-i18n="contact.copy">Copy</button></dd></div>
+            <div class="line k-mint"><dt data-i18n="contact.loc">Location</dt><dd data-i18n="contact.locVal">Krugersdorp, Gauteng, South Africa</dd></div>
+            <div class="line k-diamond"><dt data-i18n="contact.tz">Time zone</dt><dd>SAST · UTC+2</dd></div>
+            <div class="line wide k-blue"><dt>GitHub</dt><dd><a href="https://github.com/WilliamSham90" target="_blank" rel="noopener">github.com/WilliamSham90</a></dd></div>
+            <div class="line wide k-yellow"><dt>CodePen</dt><dd><a href="https://codepen.io/WilliamSham90" target="_blank" rel="noopener">codepen.io/WilliamSham90</a></dd></div>
+          </dl>
+          <p class="sr-only" id="c3-copied" role="status"></p>
+
+          <h2 class="label" data-i18n="contact.faq">Before you write</h2>
+          <div class="faq">
+            <details><summary data-i18n="faq.q1">Are you available right now?</summary><p data-i18n="faq.a1">I'm a full-time software developer, so freelance work happens evenings and weekends. That means I take on fewer projects but finish the ones I start.</p></details>
+            <details><summary data-i18n="faq.q2">What do you work on most?</summary><p data-i18n="faq.a2">WordPress and Laravel builds, Umbraco and Perfex CRM work, Azure hosting and performance rescues. Anything from a landing page to a multi-market corporate platform.</p></details>
+            <details><summary data-i18n="faq.q3">Do you do 3D and game work too?</summary><p data-i18n="faq.a3">Yes. Blender, Maya, Unreal and Radiant. I've shipped custom Call of Duty zombie maps and mod tools to the Steam Workshop.</p></details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <svg class="foot-wave" id="foot-wave" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-2 44Q300 30 600 44T1202 44V102H-2Z"/></svg>
+  <div class="shell">
+    <div class="foot-top">
+      <div class="foot-id">
+        <p class="foot-mark"><i class="morph" aria-hidden="true"></i><span class="hl hl-name">WILLIAM&nbsp;SHAM</span></p>
+        <p class="foot-tag" data-i18n="foot.tag">Senior Web Developer</p>
+        <a class="hl foot-mail" href="mailto:williamsham90@gmail.com">williamsham90@gmail.com</a>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a class="hl" href="#portfolio" data-route="portfolio" data-i18n="nav.portfolio">Portfolio</a>
+        <a class="hl" href="#about"     data-route="about"     data-i18n="nav.about">About</a>
+        <a class="hl" href="#projects"  data-route="projects"  data-i18n="nav.projects">Projects</a>
+        <a class="hl" href="#play"      data-route="play"      data-i18n="nav.play">Playground</a>
+        <a class="hl" href="#contact"   data-route="contact"   data-i18n="nav.contact">Contact</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <p class="foot-copy">© <span id="year">2026</span> WILLIAM SHAM</p>
+      <a class="hl foot-psalm" href="https://www.bible.com/bible/114/PSA.115.NKJV" target="_blank" rel="noopener" data-i18n="foot.built">All glory to GOD · Psalm 115</a>
+      <div class="foot-social">
+        <a class="ghost" href="https://github.com/WilliamSham90" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="ghost" href="https://www.linkedin.com/in/william-sham-0a1a12211/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="ghost" href="https://codepen.io/WilliamSham90" target="_blank" rel="noopener">CodePen ↗</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photos">
+  <figure class="lb-card">
+    <div class="lb-media"></div>
+    <figcaption aria-live="polite"><span class="lb-cap"></span><span class="lb-count"></span></figcaption>
+  </figure>
+  <button class="ghost lb-btn lb-prev" type="button" aria-label="Previous photo">←</button>
+  <button class="ghost lb-btn lb-next" type="button" aria-label="Next photo">→</button>
+  <button class="ghost lb-btn lb-close" type="button" aria-label="Close" autofocus>✕</button>
+</dialog>
+<button id="to-top" class="ghost" type="button" aria-label="Back to top">↑</button>
+
+<div class="sound">
+  <button class="sound-btn" id="sound-btn" type="button" popovertarget="sound-menu" aria-label="Sound settings">
+    <span class="sound-ico sound-note" aria-hidden="true"><svg viewBox="0 0 24 24">
+      <mask id="sound-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><path class="sound-cut" d="M3 3l18 18" pathLength="1"/></mask>
+      <g mask="url(#sound-gap)"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></g>
+      <path class="sound-x" d="M3 3l18 18" pathLength="1"/>
+    </svg></span>
+    <span class="sound-ico sound-shut" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+  </button>
+  <div class="sound-menu" id="sound-menu" popover role="dialog" aria-labelledby="sound-title">
+    <div class="sound-head">
+      <span class="sound-eq" aria-hidden="true"><b><i></i><i></i><i></i><i></i></b></span>
+      <div>
+        <span class="label">Volume</span>
+        <h2 class="sound-title" id="sound-title">Sound check</h2>
+      </div>
+      <button class="sound-mute" type="button" aria-pressed="false" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="sound-cross" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    </div>
+    <div class="sound-row" style="--c: var(--pink); --i: 0">
+      <b class="sound-n" aria-hidden="true">A1</b><label for="vol-music">Music</label><span class="sound-val" aria-hidden="true"></span>
+      <input type="range" id="vol-music" min="0" max="100" step="5" value="50">
+    </div>
+    <div class="sound-row" style="--c: var(--blue); --i: 1">
+      <b class="sound-n" aria-hidden="true">A2</b><label for="vol-sfx">Sound effects</label><span class="sound-val" aria-hidden="true"></span>
+      <input type="range" id="vol-sfx" min="0" max="100" step="5" value="70">
+    </div>
+    <div class="sound-song" style="--i: 2">
+      <label class="label" for="song">Now playing</label>
+      <select id="song" autocomplete="off" aria-describedby="song-credit">
+        <button type="button"><selectedcontent></selectedcontent></button>
+        <option value="Sounds/main music/default-theme-song.mp3" style="--c: var(--pink)" data-credit="">Default Theme Song</option>
+        <option value="Sounds/main music/pixelated-game-music.mp3" style="--c: var(--blue)" data-credit="" data-gain=".52">Press Start</option>
+        <option value="Sounds/main music/disco.mp3" style="--c: color-mix(in srgb, var(--pink), var(--blue))" data-credit="" data-gain=".54">Disco</option>
+        <option value="Sounds/main music/indie-pop.mp3" style="--c: var(--mint)" data-credit="" data-gain=".34">Indie Pop-up</option>
+        <option value="Sounds/main music/beach.mp3" style="--c: var(--yellow)" data-credit="" data-gain=".61">Out of Office</option>
+      </select>
+      <p class="sound-credit" id="song-credit"></p>
+    </div>
+  </div>
+</div>
+
+<script src="/Vendor/gsap.min.js"></script>
+<script src="/Vendor/ScrollTrigger.min.js"></script>
+<script src="/index.js?v=2026-11-05.3"></script>
+</body>
+</html>

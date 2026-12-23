@@ -1,0 +1,24 @@
+@import '@fontsource-variable/anek-tamil/wdth.css';
+
+:root {
+  --brick: #8e2a1b;
+  --brick-deep: #5f170e;
+  --rice: #f6f0e4;
+  --turmeric: #f0b02d;
+  --leaf: #1f4a38;
+  --ink: #2a100b;
+  --pad: clamp(20px, 4vw, 64px);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  font: 400 clamp(17px, 1.25vw, 20px) / 1.5 'Anek Tamil Variable', system-ui, sans-serif;
+  color: var(--rice);
+  background: var(--brick);
+  -webkit-font-smoothing: antialiased;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--turmeric); outline-offset: 4px; }
+::selection { background: var(--turmeric); color: var(--ink); }
+h1, h2, h3 { font-weight: 700; line-height: 0.95; text-wrap: balance; }
