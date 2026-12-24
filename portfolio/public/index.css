@@ -315,7 +315,7 @@ a.hl[aria-current="page"]::before, a[aria-current="page"] > .hl::before{ backgro
 }
 .ly-copy, .ly-copy *{ pointer-events: none; }
 .ly-copy :is(a, button){ pointer-events: auto; }
-.ly-name{ font-size: clamp(3.4rem, min(10.5vw, 17vh), 10.5rem); line-height: .9; user-select: none; }
+.ly-name{ font-size: clamp(2.8rem, min(8.4vw, 17vh), 8rem); line-height: .9; user-select: none; }
 .ly-name .nm-w{ display: block; width: fit-content; }
 .ly-stop{ display: inline-block; width: .2em; height: 0; }
 .ly-w{ display: inline-block; }
